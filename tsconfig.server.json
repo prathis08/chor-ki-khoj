@@ -3,7 +3,7 @@
     "target": "ES2020",
     "module": "CommonJS",
     "moduleResolution": "node",
-    "outDir": "dist/server",
+    "outDir": "dist",
     "rootDir": "src",
     "strict": true,
     "skipLibCheck": true,

@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background: #1a0533;
+    color: #F5F3FF;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    /* iOS safe area support */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  #root {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold text-sm tracking-wide transition-all duration-200
+           bg-gradient-to-r from-gold to-saffron text-royal-950
+           hover:scale-105 hover:shadow-[0_0_20px_rgba(255,215,0,0.5)]
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl font-semibold text-sm tracking-wide transition-all duration-200
+           bg-royal-800/60 border border-royal-600/50 text-royal-100
+           hover:bg-royal-700/60 hover:scale-105
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply px-6 py-3 rounded-xl font-semibold text-sm tracking-wide transition-all duration-200
+           bg-red-600/80 border border-red-500/50 text-white
+           hover:bg-red-500 hover:scale-105
+           active:scale-95;
+  }
+
+  .card {
+    @apply bg-royal-900/60 backdrop-blur-sm border border-royal-700/40 rounded-2xl shadow-xl;
+  }
+
+  .card-gold {
+    @apply card border-gold/30 shadow-[0_0_30px_rgba(255,215,0,0.1)];
+  }
+
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl bg-royal-900/80 border border-royal-600/50
+           text-royal-100 placeholder-royal-400/60 outline-none
+           focus:border-gold/70 focus:shadow-[0_0_0_2px_rgba(255,215,0,0.2)]
+           transition-all duration-200 font-body text-sm;
+  }
+
+  .heading-royal {
+    @apply font-royal font-bold tracking-wide;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .scroll-y {
+    @apply overflow-y-auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(168, 85, 247, 0.4) transparent;
+  }
+
+  .scroll-y::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scroll-y::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scroll-y::-webkit-scrollbar-thumb {
+    background: rgba(168, 85, 247, 0.4);
+    border-radius: 2px;
+  }
+
+  .avatar-ring {
+    @apply ring-2 ring-offset-2 ring-offset-royal-950 rounded-full;
+  }
+}
+
+/* ── Designation card colors ── */
+.designation-RAJA    { --d-color: #FFD700; --d-glow: rgba(255,215,0,0.4); }
+.designation-MANTRI  { --d-color: #A855F7; --d-glow: rgba(168,85,247,0.4); }
+.designation-CHOR    { --d-color: #EF4444; --d-glow: rgba(239,68,68,0.4); }
+.designation-SIPAHI  { --d-color: #3B82F6; --d-glow: rgba(59,130,246,0.4); }
+.designation-SENAPATI { --d-color: #F97316; --d-glow: rgba(249,115,22,0.4); }
+.designation-DURBAAN { --d-color: #10B981; --d-glow: rgba(16,185,129,0.4); }
+
+.designation-card {
+  border-color: var(--d-color);
+  box-shadow: 0 0 20px var(--d-glow), inset 0 0 40px rgba(0,0,0,0.3);
+}
+
+.designation-card-glow {
+  box-shadow: 0 0 40px var(--d-glow);
+}
+
+/* ── Scrollable full-height container ── */
+.screen {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Particles / Stars background ── */
+.stars-bg {
+  background-image:
+    radial-gradient(circle, rgba(255,215,0,0.15) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,215,0,0.08) 1px, transparent 1px);
+  background-size: 50px 50px, 100px 100px;
+  background-position: 0 0, 25px 25px;
+}
+
+/* ── Timer ring ── */
+.timer-ring circle {
+  transition: stroke-dashoffset 1s linear;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* ── Mobile focus mode ── */
+@media (max-width: 768px) {
+  .game-screen {
+    padding-bottom: max(80px, env(safe-area-inset-bottom));
+  }
+}
